@@ -1,0 +1,20 @@
+// ============================================================
+// 例 03：DV 两比特 —— H⊗H 把 CX 的控/靶互换
+// 目标：EQUIVALENT
+// 难度：L1（规则层证不了，需要矩阵或张量层）
+// 依赖：(H⊗H)·CX(a→b)·(H⊗H) = CX(b→a)
+// ============================================================
+
+qfunc left(a: Qubit, b: Qubit) -> (Qubit, Qubit) {
+    let a = H(a);
+    let b = H(b);
+    let (a, b) = CX(a, b);
+    let a = H(a);
+    let b = H(b);
+    return (a, b);
+}
+
+qfunc right(a: Qubit, b: Qubit) -> (Qubit, Qubit) {
+    let (b, a) = CX(b, a);
+    return (a, b);
+}

@@ -679,7 +679,11 @@ The number of iterations may be unknown at compile time.
 
 FHQIR is the canonical internal representation after static semantic analysis.
 
-The normative implementation-level specification is maintained in `FHQIR_DESIGN.md`.
+The normative FHQIR 1.0 specification is maintained as a three-document set:
+`FHQIR_DESIGN.md` defines architecture and semantics,
+`FHQIR_TEXT_FORMAT.md` defines the canonical grammar and serialization, and
+`FHQIR_CORE_SCHEMAS.md` defines the exact core operation schemas and validation
+contracts. These documents take precedence for Phase D and verifier details.
 
 ### 18.1 Properties
 

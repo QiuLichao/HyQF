@@ -1,0 +1,23 @@
+// ============================================================
+// 例 04：DV + 测量 —— 延迟测量（deferred measurement）
+// 目标：EQUIVALENT
+// 难度：L1（第一次出现测量与经典控制）
+// 依赖：测量与"以该 qubit 为控制"的受控门可交换
+//   左：先测 q，再用结果控制 X(t)
+//   右：先 CX(q,t)，再测 q
+// 两者输出态与结果分布都相同。
+// ============================================================
+
+qfunc left(q: Qubit, t: Qubit) -> (Qubit, Qubit) {
+    let (q, c) = measure_z(q);
+    if (bool(c)) {
+        let t = X(t);
+    }
+    return (q, t);
+}
+
+qfunc right(q: Qubit, t: Qubit) -> (Qubit, Qubit) {
+    let (q, t) = CX(q, t);
+    let (q, c) = measure_z(q);
+    return (q, t);
+}

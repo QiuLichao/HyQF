@@ -1,0 +1,56 @@
+digraph B_parallel_then_cx_final {
+  graph [charset="utf-8", rankdir=TB, splines=spline, nodesep=0.7, ranksep=1.0];
+  node  [shape=circle, fixedsize=true, width=0.62, fontname="Cambria", fontsize=17, penwidth=1.3];
+  edge  [arrowhead=none, penwidth=1.3, fontname="Cambria", fontsize=15];
+
+  "n0" [label="in0"];
+  "n1" [label="in1"];
+  "n2" [label="out0"];
+  "n3" [label="out1"];
+  "n4" [label="out1"];
+  "n5" [label="out0"];
+  "n6" [label="out1"];
+  "n7" [label="out1"];
+  "n8" [label="in1"];
+  "n9" [label="out0"];
+  "n10" [label="out1"];
+  "n11" [label="out1"];
+  "n12" [label="out0"];
+  "n13" [label="out1"];
+  "n14" [label="out1"];
+  "T" [label="1", style=filled, fillcolor="#eeeeee"];
+
+  "n3" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n3" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n2" -> "n3" [style=dotted];
+  "n4" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n4" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n2" -> "n4" [style=solid];
+  "n1" -> "n2" [style=dotted];
+  "n6" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n6" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">-0.5</FONT>>];
+  "n5" -> "n6" [style=dotted];
+  "n7" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">-0.5</FONT>>];
+  "n7" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n5" -> "n7" [style=solid];
+  "n1" -> "n5" [style=solid];
+  "n0" -> "n1" [style=dotted];
+  "n10" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n10" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n9" -> "n10" [style=dotted];
+  "n11" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">-0.5</FONT>>];
+  "n11" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">-0.5</FONT>>];
+  "n9" -> "n11" [style=solid];
+  "n8" -> "n9" [style=dotted];
+  "n13" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n13" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">-0.5</FONT>>];
+  "n12" -> "n13" [style=dotted];
+  "n14" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/2</FONT>>];
+  "n14" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">-0.5</FONT>>];
+  "n12" -> "n14" [style=solid];
+  "n8" -> "n12" [style=solid];
+  "n0" -> "n8" [style=solid];
+
+  "entry" [shape=point, width=0.01];
+  "entry" -> "n0";
+}

@@ -1,0 +1,60 @@
+// ============================================================
+// 例 17（最难）：三比特测量 + Toffoli 纠正 + 多分支 CV 载荷
+// 目标：EQUIVALENT
+// 难度：L6（本组最难）
+// 结构：
+//   左：先测 q0,q1；若 (m0 && m1) 则翻转 t；再测 t；然后按
+//       (m0,m1) 的不同组合给模式 m 施加不同位移（4 个分支）
+//   右：先 CCX(q0,q1,t)（量子纠正），再一次性测 q0,q1,t；
+//       同样的 CV 分支
+// 等价理由：
+//   CCX 不改变 q0,q1，所以先测/后测它们得到相同的 m0,m1；
+//   t 在右边的值等于左边"按结果翻转后"的值，所以 m2 相同；
+//   CV 分支只依赖 m0,m1，两边完全一致。
+// 这是对"多测量 + 多比特布尔函数 + CV 载荷 + 两种不同结构"的综合测试。
+// ============================================================
+
+qop CCX(a: Qubit, b: Qubit, c: Qubit) -> (Qubit, Qubit, Qubit) effects { unitary };
+qop discard(q: Qubit) -> Void effects { measurement };
+
+qfunc left(q0: Qubit, q1: Qubit, t: Qubit, m: Qumode) -> (Bit, Bit, Bit, Qumode) {
+    let (q0, m0) = measure_z(q0);
+    let (q1, m1) = measure_z(q1);
+    if (bool(m0) && bool(m1)) {
+        let t = X(t);
+    }
+    let (t, m2) = measure_z(t);
+    if (bool(m0) && !bool(m1)) {
+        let m = D(1.0j, m);
+    }
+    if (!bool(m0) && bool(m1)) {
+        let m = D(2.0j, m);
+    }
+    if (bool(m0) && bool(m1)) {
+        let m = D(3.0j, m);
+    }
+    discard(q0);
+    discard(q1);
+    discard(t);
+    return (m0, m1, m2, m);
+}
+
+qfunc right(q0: Qubit, q1: Qubit, t: Qubit, m: Qumode) -> (Bit, Bit, Bit, Qumode) {
+    let (q0, q1, t) = CCX(q0, q1, t);
+    let (q0, m0) = measure_z(q0);
+    let (q1, m1) = measure_z(q1);
+    let (t, m2) = measure_z(t);
+    if (bool(m0) && !bool(m1)) {
+        let m = D(1.0j, m);
+    }
+    if (!bool(m0) && bool(m1)) {
+        let m = D(2.0j, m);
+    }
+    if (bool(m0) && bool(m1)) {
+        let m = D(3.0j, m);
+    }
+    discard(q0);
+    discard(q1);
+    discard(t);
+    return (m0, m1, m2, m);
+}

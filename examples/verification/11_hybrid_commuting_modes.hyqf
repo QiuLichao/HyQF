@@ -1,0 +1,19 @@
+// ============================================================
+// 例 11：混合 —— 两个不同模式上的受控位移可交换
+// 目标：EQUIVALENT
+// 难度：L4
+// 依赖：CD(α,q,m1) 与 CD(β,q,m2) 作用在不同模式上，互相可交换。
+// 这是"叶子载荷按模式分别复合"的最小测试。
+// ============================================================
+
+qfunc left(q: Qubit, m1: Qumode, m2: Qumode) -> (Qubit, Qumode, Qumode) {
+    let (q, m1) = CD(1.0j, q, m1);
+    let (q, m2) = CD(2.0j, q, m2);
+    return (q, m1, m2);
+}
+
+qfunc right(q: Qubit, m1: Qumode, m2: Qumode) -> (Qubit, Qumode, Qumode) {
+    let (q, m2) = CD(2.0j, q, m2);
+    let (q, m1) = CD(1.0j, q, m1);
+    return (q, m1, m2);
+}

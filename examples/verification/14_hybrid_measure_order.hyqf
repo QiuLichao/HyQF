@@ -1,0 +1,34 @@
+// ============================================================
+// 例 14：混合 —— 测量顺序不同（难）
+// 目标：EQUIVALENT
+// 难度：L5（分支结构顺序不同，是"不能逐叶对齐"的最小反例）
+// 依赖：对两个不同 qubit 的测量互相可交换；CV 载荷只依赖 m1。
+// 左：先测 payload 得 m0，再测 alice 得 m1
+// 右：先测 alice 得 m1，再测 payload 得 m0
+// 输出的 (m0,m1) 顺序相同，因此二者等价。
+// 若比较算法逐叶硬对齐，这里会误判为不等价。
+// ============================================================
+
+qop discard(q: Qubit) -> Void effects { measurement };
+
+qfunc left(payload: Qubit, alice: Qubit, m: Qumode) -> (Bit, Bit, Qumode) {
+    let (payload, m0) = measure_z(payload);
+    let (alice, m1) = measure_z(alice);
+    if (bool(m1)) {
+        let m = D(1.0j, m);
+    }
+    discard(payload);
+    discard(alice);
+    return (m0, m1, m);
+}
+
+qfunc right(payload: Qubit, alice: Qubit, m: Qumode) -> (Bit, Bit, Qumode) {
+    let (alice, m1) = measure_z(alice);
+    let (payload, m0) = measure_z(payload);
+    if (bool(m1)) {
+        let m = D(1.0j, m);
+    }
+    discard(payload);
+    discard(alice);
+    return (m0, m1, m);
+}

@@ -1,0 +1,27 @@
+// ============================================================
+// 例 05：DV + 两比特布尔函数 —— 经典 Toffoli 延迟测量
+// 目标：EQUIVALENT
+// 难度：L2（两个测量位 + 一比特布尔函数 m0 && m1）
+// 依赖：
+//   左：先测 q0、q1，再在 (m0 && m1) 时翻转 t
+//   右：先 CCX(q0,q1,t)，再测 q0、q1
+// 测量不改变控制位，因此二者等价（Toffoli 的延迟测量版）。
+// ============================================================
+
+qop CCX(a: Qubit, b: Qubit, c: Qubit) -> (Qubit, Qubit, Qubit) effects { unitary };
+
+qfunc left(a: Qubit, b: Qubit, t: Qubit) -> (Qubit, Qubit, Qubit) {
+    let (a, m0) = measure_z(a);
+    let (b, m1) = measure_z(b);
+    if (bool(m0) && bool(m1)) {
+        let t = X(t);
+    }
+    return (a, b, t);
+}
+
+qfunc right(a: Qubit, b: Qubit, t: Qubit) -> (Qubit, Qubit, Qubit) {
+    let (a, b, t) = CCX(a, b, t);
+    let (a, m0) = measure_z(a);
+    let (b, m1) = measure_z(b);
+    return (a, b, t);
+}

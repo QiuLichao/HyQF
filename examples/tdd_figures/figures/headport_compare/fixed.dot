@@ -1,0 +1,17 @@
+digraph fixed {
+  graph [charset="utf-8", rankdir=TB, splines=spline, nodesep=0.7, ranksep=1.0];
+  node  [shape=circle, fixedsize=true, width=0.62, fontname="Cambria", fontsize=17, penwidth=1.3];
+  edge  [arrowhead=none, penwidth=1.3, fontname="Cambria", fontsize=15];
+
+  "n0" [label=< <I>x</I><SUB>0</SUB> >];
+  "n1" [label=< <I>x</I><SUB>2</SUB> >];
+  "n2" [label=< <I>x</I><SUB>2</SUB> >];
+  "T" [label="1", style=filled, fillcolor="#eeeeee"];
+
+  "n1" -> "T" [style=dotted, tailport=sw, headport=n, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/√2</FONT>>];
+  "n1" -> "T" [style=solid, tailport=se, headport=n, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/√2</FONT>>];
+  "n0" -> "n1" [style=dotted, headport=n];
+  "n2" -> "T" [style=dotted, tailport=sw, headport=n, label=<<FONT FACE="Cambria" POINT-SIZE="15">-1/√2</FONT>>];
+  "n2" -> "T" [style=solid, tailport=se, headport=n, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/√2</FONT>>];
+  "n0" -> "n2" [style=solid, headport=n];
+}

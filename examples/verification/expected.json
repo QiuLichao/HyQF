@@ -1,0 +1,172 @@
+{
+  "description": "HyQF 等价性验证的目标用例集：从简单到困难的成对 qfunc，期望结论见 expected 字段。",
+  "equivalence": {
+    "phase": "up to one global phase",
+    "cv_scope": "gaussian maps (S, d) only",
+    "non_gaussian": "unknown"
+  },
+  "cases": [
+    {
+      "file": "00_dv_identity.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L0",
+      "feature": "dv-straight-line",
+      "reason": "H;H = I"
+    },
+    {
+      "file": "01_dv_rotation_add.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L0",
+      "feature": "dv-rotation",
+      "reason": "RZ(0.25);RZ(0.25) = RZ(0.5)"
+    },
+    {
+      "file": "02_dv_conjugation.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L1",
+      "feature": "dv-conjugation",
+      "reason": "X;RZ(0.3);X = RZ(-0.3)"
+    },
+    {
+      "file": "03_dv_cx_reversal.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L1",
+      "feature": "dv-two-qubit",
+      "reason": "(HxH) CX (HxH) = CX with control and target swapped"
+    },
+    {
+      "file": "04_dv_deferred_measurement.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L1",
+      "feature": "dv-measurement",
+      "reason": "measurement commutes with a gate controlled on the measured qubit"
+    },
+    {
+      "file": "05_dv_bool_function.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L2",
+      "feature": "dv-boolean-control",
+      "reason": "Toffoli with deferred measurement of both controls"
+    },
+    {
+      "file": "06_cv_displacement_add.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L2",
+      "feature": "cv-gaussian",
+      "reason": "D(a) D(b) = D(a + b) for collinear (here purely imaginary) parameters"
+    },
+    {
+      "file": "07_cv_rotation_add.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L2",
+      "feature": "cv-gaussian",
+      "reason": "R(a) R(b) = R(a + b)"
+    },
+    {
+      "file": "08_cv_squeeze_add.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L2",
+      "feature": "cv-gaussian",
+      "reason": "S(xi1) S(xi2) = S(xi1 + xi2) for collinear parameters"
+    },
+    {
+      "file": "09_cv_beam_splitter_add.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L3",
+      "feature": "cv-two-mode",
+      "reason": "BS(t1, phi) BS(t2, phi) = BS(t1 + t2, phi)"
+    },
+    {
+      "file": "10_hybrid_measure_vs_controlled.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L4",
+      "feature": "hybrid-classical-control",
+      "reason": "CD does not touch the control, so measuring first is equivalent"
+    },
+    {
+      "file": "11_hybrid_commuting_modes.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L4",
+      "feature": "hybrid-multi-mode",
+      "reason": "controlled displacements on different modes commute"
+    },
+    {
+      "file": "12_hybrid_same_mode_compose.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L4",
+      "feature": "hybrid-payload-compose",
+      "reason": "CD(a) CD(b) = CD(a + b) on the same mode for collinear parameters"
+    },
+    {
+      "file": "13_hybrid_teleport_cv_tail.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L5",
+      "feature": "hybrid-teleport-payload",
+      "reason": "teleportation with a CV tail: controlled gates then measure equals measure then branch"
+    },
+    {
+      "file": "14_hybrid_measure_order.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L5",
+      "feature": "hybrid-branch-order",
+      "reason": "measurements of distinct qubits commute; the returned order is the same"
+    },
+    {
+      "file": "15_guard_not_equivalent.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "not_equivalent",
+      "level": "L4",
+      "feature": "guard-order",
+      "reason": "D and R do not commute: R D R^dag = D(alpha * exp(i theta))"
+    },
+    {
+      "file": "16_guard_non_gaussian.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "unknown",
+      "level": "L5",
+      "feature": "guard-non-gaussian",
+      "reason": "cubic phase V(g1) V(g2) = V(g1 + g2) is true but outside the gaussian normal form"
+    },
+    {
+      "file": "17_hard_multi_measure_payload.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L6",
+      "feature": "hard-combined",
+      "reason": "CCX correction commutes with measuring the controls; the CV payload depends on two outcome bits"
+    }
+  ]
+}

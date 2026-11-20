@@ -1,0 +1,26 @@
+// ============================================================
+// 例 10：混合 —— "先测后控" 与 "受控门后测"
+// 目标：EQUIVALENT
+// 难度：L4（第一次出现混合 CV-DV 控制）
+// 依赖：CD(α, q, m) = |0><0|_q ⊗ I + |1><1|_q ⊗ D(α)，
+//       且它不改变控制位 q，所以测量与它可交换。
+//   左：H；测 q；若 c=1 则 D(α)
+//   右：H；CD(α,q,m)；测 q
+// 两者对任意输入态都等价（整体只差同一个全局相位）。
+// ============================================================
+
+qfunc left(q: Qubit, m: Qumode) -> (Qubit, Qumode) {
+    let q = H(q);
+    let (q, c) = measure_z(q);
+    if (bool(c)) {
+        let m = D(1.0j, m);
+    }
+    return (q, m);
+}
+
+qfunc right(q: Qubit, m: Qumode) -> (Qubit, Qumode) {
+    let q = H(q);
+    let (q, m) = CD(1.0j, q, m);
+    let (q, c) = measure_z(q);
+    return (q, m);
+}

@@ -1,0 +1,50 @@
+// ============================================================
+// 例 13：混合 —— 隐形传态 + CV 尾巴（难）
+// 目标：EQUIVALENT
+// 难度：L5（两个测量、2 比特布尔控制、CV 载荷按结果分支）
+// 场景：
+//   payload/alice/bob 做标准隐形传态，把结果 (m0,m1) 输出，
+//   同时把两个经典结果"翻译"成对模式 m 的操作：
+//     m1 = 1 → 位移 D(α)
+//     m0 = 1 → 旋转 R(θ)
+//   左：先测量，再按结果分支施加 CV 操作
+//   右：先施加受控门 CD/CR，再测量（测量不动控制位，故可交换）
+// 两者等价。
+// 难点：分支结构不同（先测 vs 先控）、CV 载荷依赖两个结果的组合。
+// ============================================================
+
+qop discard(q: Qubit) -> Void effects { measurement };
+
+qfunc left(payload: Qubit, alice: Qubit, bob: Qubit, m: Qumode) -> (Bit, Bit, Qumode) {
+    let alice = H(alice);
+    let (alice, bob) = CX(alice, bob);
+    let (payload, alice) = CX(payload, alice);
+    let payload = H(payload);
+    let (payload, m0) = measure_z(payload);
+    let (alice, m1) = measure_z(alice);
+    if (bool(m1)) {
+        let m = D(1.0j, m);
+    }
+    if (bool(m0)) {
+        let m = R(3.14159, m);
+    }
+    discard(payload);
+    discard(alice);
+    discard(bob);
+    return (m0, m1, m);
+}
+
+qfunc right(payload: Qubit, alice: Qubit, bob: Qubit, m: Qumode) -> (Bit, Bit, Qumode) {
+    let alice = H(alice);
+    let (alice, bob) = CX(alice, bob);
+    let (payload, alice) = CX(payload, alice);
+    let payload = H(payload);
+    let (alice, m) = CD(1.0j, alice, m);
+    let (payload, m) = CR(3.14159, payload, m);
+    let (payload, m0) = measure_z(payload);
+    let (alice, m1) = measure_z(alice);
+    discard(payload);
+    discard(alice);
+    discard(bob);
+    return (m0, m1, m);
+}
