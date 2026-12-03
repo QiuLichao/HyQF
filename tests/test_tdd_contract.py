@@ -5,7 +5,9 @@ from hyqf.semantics.typecheck import TypeChecker
 from hyqf.symbolic.rules import DEFAULT_RULES
 from hyqf.verifier.circuit import extract_circuit
 from hyqf.verifier.matrix import effective_unitary
+from hyqf.verifier.tdd import build_tensor
 from hyqf.verifier.tdd_contract import build_network, contract, contract_all
+from hyqf.verifier.tdd_ops import relabel
 
 SOURCE = """
 qfunc demo(q0: Qubit, q1: Qubit) -> (Qubit, Qubit) {
@@ -61,4 +63,28 @@ def test_contraction_shrinks_to_a_small_tdd():
     _, tensors, _, _ = _build()
     final = contract_all(tensors)
 
-    assert final.size == 15
+    # 规范化（哈希共识 + 消冗余）把 15 个节点压到 9 个
+    assert final.size == 9
+
+
+def _same_structure(left, right, tolerance=1e-9):
+    assert left.same(right, tolerance)
+
+
+def test_contraction_result_is_the_canonical_tdd_of_the_unitary():
+    circuit, tensors, inputs, outputs = _build()
+    final = contract_all(tensors)
+    unitary = effective_unitary(circuit)
+    labels = list(range(len(inputs) + len(outputs)))
+
+    values = {}
+    for bits in itertools.product((0, 1), repeat=4):
+        in_bits = bits[:2]
+        out_bits = bits[2:]
+        row = (out_bits[0] << 1) | out_bits[1]
+        column = (in_bits[0] << 1) | in_bits[1]
+        values[bits] = unitary[row][column]
+
+    direct = build_tensor((2,) * 4, values)
+    direct = relabel(direct, {0: 0, 1: 1, 2: 3, 3: 5})
+    _same_structure(final.tdd, direct)

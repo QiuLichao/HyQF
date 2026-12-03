@@ -1,0 +1,10 @@
+% 例 03 · 纯酉电路 · left：(H⊗H) CX(a→b) (H⊗H)
+% 编译：pdflatex unitary_left.tex（需要 quantikz 宏包）
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{quantikz}
+\begin{document}
+\begin{quantikz}
+\lstick{$a$} & \gate{H} & \ctrl{1} & \gate{H} & \rstick{$a$} \qw \\
+\lstick{$b$} & \gate{H} & \targ{}  & \gate{H} & \rstick{$b$} \qw
+\end{quantikz}
+\end{document}

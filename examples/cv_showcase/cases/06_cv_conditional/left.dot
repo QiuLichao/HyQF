@@ -1,0 +1,23 @@
+digraph "06_cv_conditional_left" {
+  graph [charset="utf-8", rankdir=TB, splines=spline, nodesep=0.7, ranksep=1.0];
+  node  [shape=circle, fixedsize=true, width=0.62, fontname="Cambria", fontsize=17, penwidth=1.3];
+  edge  [arrowhead=none, penwidth=1.3, fontname="Cambria", fontsize=15];
+
+  "n0" [label="in0"];
+  "n1" [label="out0"];
+  "n2" [label="c"];
+  "n3" [label="out0"];
+  "n4" [label="c"];
+  "T" [label="1", style=filled, fillcolor="#eeeeee"];
+  "L0" [shape=box, style="rounded,filled", fillcolor="#f6f1e7", fixedsize=false, label=<<FONT FACE="Cambria" POINT-SIZE="17">D(1j; m0)</FONT>>];
+
+  "n2" -> "T" [style=dotted];
+  "n1" -> "n2" [style=dotted];
+  "n0" -> "n1" [style=dotted];
+  "n4" -> "L0" [style=solid];
+  "n3" -> "n4" [style=solid];
+  "n0" -> "n3" [style=solid];
+
+  "entry" [shape=point, width=0.01];
+  "entry" -> "n0";
+}

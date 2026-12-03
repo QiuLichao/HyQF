@@ -1,0 +1,4 @@
+qfunc left(m: Qumode) -> Qumode {
+    let m = D(1.0j, m);
+    return m;
+}

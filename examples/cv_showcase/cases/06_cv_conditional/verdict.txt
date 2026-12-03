@@ -1,0 +1,6 @@
+verdict: equivalent
+method: tdd-ensemble
+reason: -
+shape: same
+left nodes: 6
+right nodes: 6

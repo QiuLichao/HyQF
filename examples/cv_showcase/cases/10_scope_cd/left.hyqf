@@ -1,0 +1,4 @@
+qfunc left(q: Qubit, m: Qumode) -> (Qubit, Qumode) {
+    let (q, m) = CD(1.0j, q, m);
+    return (q, m);
+}

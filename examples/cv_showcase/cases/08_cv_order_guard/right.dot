@@ -1,0 +1,23 @@
+digraph "08_cv_order_guard_right" {
+  graph [charset="utf-8", rankdir=TB, splines=spline, nodesep=0.7, ranksep=1.0];
+  node  [shape=circle, fixedsize=true, width=0.62, fontname="Cambria", fontsize=17, penwidth=1.3];
+  edge  [arrowhead=none, penwidth=1.3, fontname="Cambria", fontsize=15];
+
+  "n0" [label="in0"];
+  "n1" [label="out0"];
+  "n2" [label="c"];
+  "n4" [label="out0"];
+  "n5" [label="c"];
+  "L0" [shape=box, style="rounded,filled", fillcolor="#f6f1e7", fixedsize=false, label=<<FONT FACE="Cambria" POINT-SIZE="17">R(0.5; m0)</FONT>>];
+  "L1" [shape=box, style="rounded,filled", fillcolor="#f6f1e7", fixedsize=false, label=<<FONT FACE="Cambria" POINT-SIZE="17">R(0.5; m0) · D(1j; m0)</FONT>>];
+
+  "n2" -> "L0" [style=dotted];
+  "n1" -> "n2" [style=dotted];
+  "n0" -> "n1" [style=dotted];
+  "n5" -> "L1" [style=solid];
+  "n4" -> "n5" [style=solid];
+  "n0" -> "n4" [style=solid];
+
+  "entry" [shape=point, width=0.01];
+  "entry" -> "n0";
+}

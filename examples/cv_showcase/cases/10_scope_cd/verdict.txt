@@ -1,0 +1,4 @@
+verdict: unknown
+method: -
+reason: qubit-controlled CV gates (CD/CR) are not supported yet
+tdd: not built (qubit-controlled CV gates (CD/CR) are not supported yet)

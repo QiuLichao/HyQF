@@ -13,8 +13,10 @@ hyqf/
 diagnostics/    统一诊断
 tests/          pytest（fixtures 驱动）
 examples/
-  verification/ 验证目标用例（18 个从易到难的成对程序）
+  verification/ 19 个验证目标用例
   tdd_figures/  TDD 图（张量 → TDD → DOT → 图片）
+  cv_showcase/  CV 展示（源码 → 判定 → TDD）
+showcase/        汇报用示例（源码 → 电路 → TDD → 收缩）
 tools/
   render_dot.py DOT 批量渲染（自动定位 Graphviz）
 HYQF_DESIGN.md              语言设计
@@ -43,9 +45,15 @@ python tools/render_dot.py examples/tdd_figures/figures
 | 能力 | 状态 |
 |---|---|
 | 直线酉电路（H / X / RZ / CX） | ✅ 规则层 + 矩阵层 |
-| 测量、`if`、`new`、CV、源码 qop | ❌ 返回 `unknown` 并说明原因 |
-| TDD 核心（张量 → 规范 TDD） | ✅ 最小实现，用于出图 |
-| TDD 收缩、等价判定 | ⬜ 待实现 |
+| 测量 + 布尔表达式条件（`&&`/`||`/`!`/`==`/`!=`）+ `else` + 分支内嵌套 `if`/测量/`discard` | ✅ 动态引擎（TDD 张量网络，逐结果比较） |
+| 高斯 CV（`D`/`R`/`S`/`BS`）：符号序列挂到 TDD 叶节点，叶节点按序列区分、不合并 | ✅ 动态引擎（叶权重 `(S,d)` 复合比较） |
+| `CD`/`CR`/`JC`、`measure_x`/`measure_n`、非高斯 | ❌ 返回 `unknown` 并说明原因 |
+| TDD 核心（张量 → 规范 TDD） | ✅ 哈希共识 + 权重规范化 |
+| TDD 收缩、等价判定 | ✅ 收缩 + 逐结果/擦除比较（规模受限） |
+
+测量按 Hong et al. 2021 编码：测量是 rank-2 / rank-3 COPY 张量，
+经典受控门是 rank-3 张量（`c = 0` 单位、`c = 1` 门），
+结果位保持开放，对每个结果分支比较剩余算子。
 
 验证结论为 `equivalent / not_equivalent / unknown` 三值；`unknown` 必须带原因。
 `examples/verification/README.md` 给出每一层能力对应的目标用例。

@@ -1,0 +1,29 @@
+// ============================================================
+// 例 18：DV + 测量 —— if / else 分支内的子电路
+// 目标：EQUIVALENT
+// 难度：L2（分支体可以是任意长、可以是 else）
+// 左：if (c) { X(t) } else { H(t) }
+// 右：if (c) { X(t) }; if (!c) { H(t) }
+// else 只是"条件取反的另一条分支"，两者等价。
+// ============================================================
+
+qfunc left(q: Qubit, t: Qubit) -> (Qubit, Qubit) {
+    let (q, c) = measure_z(q);
+    if (bool(c)) {
+        let t = X(t);
+    } else {
+        let t = H(t);
+    }
+    return (q, t);
+}
+
+qfunc right(q: Qubit, t: Qubit) -> (Qubit, Qubit) {
+    let (q, c) = measure_z(q);
+    if (bool(c)) {
+        let t = X(t);
+    }
+    if (!bool(c)) {
+        let t = H(t);
+    }
+    return (q, t);
+}

@@ -167,6 +167,15 @@
       "level": "L6",
       "feature": "hard-combined",
       "reason": "CCX correction commutes with measuring the controls; the CV payload depends on two outcome bits"
+    },
+    {
+      "file": "18_dv_else_branch.hyqf",
+      "left": "left",
+      "right": "right",
+      "expected": "equivalent",
+      "level": "L2",
+      "feature": "dv-else",
+      "reason": "else is the complementary branch: if (c) A else B equals if (c) A; if (!c) B"
     }
   ]
 }

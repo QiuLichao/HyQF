@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from hyqf.verifier.tdd import TERMINAL, Tdd, TddNode
+from hyqf.verifier.tdd import TERMINAL, CvLeaf, Tdd, TddNode
 
 DEFAULT_FONT = "Cambria"
 
@@ -88,11 +88,21 @@ def to_dot(
 ) -> str:
     ids: dict[int, str] = {}
     nodes: list[tuple[str, int]] = []
+    leaves: list[tuple[str, str]] = []
     edges: list[tuple[str, str, int, complex]] = []
+    terminal_used = False
 
     def visit(node) -> str:
+        nonlocal terminal_used
         if node is TERMINAL:
+            terminal_used = True
             return "T"
+        if isinstance(node, CvLeaf):
+            if id(node) not in ids:
+                name = f"L{len(leaves)}"
+                ids[id(node)] = name
+                leaves.append((name, node.label()))
+            return ids[id(node)]
         assert isinstance(node, TddNode)
         if id(node) in ids:
             return ids[id(node)]
@@ -112,7 +122,7 @@ def to_dot(
     pairs = Counter((source, target) for source, target, _, _ in edges)
 
     lines = [
-        f"digraph {name} {{",
+        f'digraph "{name}" {{',
         f'  graph [charset="utf-8", rankdir={rankdir}, splines={splines},'
         " nodesep=0.7, ranksep=1.0];",
         f'  node  [shape=circle, fixedsize=true, width=0.62, fontname="{font}",'
@@ -127,7 +137,13 @@ def to_dot(
             lines.append(f'  "{node_name}" [label=< <I>x</I><SUB>{index}</SUB> >];')
         else:
             lines.append(f'  "{node_name}" [label="{custom}"];')
-    lines.append('  "T" [label="1", style=filled, fillcolor="#eeeeee"];')
+    if terminal_used:
+        lines.append('  "T" [label="1", style=filled, fillcolor="#eeeeee"];')
+    for name, label in leaves:
+        lines.append(
+            f'  "{name}" [shape=box, style="rounded,filled", fillcolor="#f6f1e7", fixedsize=false,'
+            f' label=<<FONT FACE="{font}" POINT-SIZE="{node_size}">{label}</FONT>>];'
+        )
     lines.append("")
 
     # 默认不钉死入边端口（head_port=None），让 Graphviz 就近选择入口；

@@ -5,16 +5,13 @@ digraph A_single_qubit_final {
 
   "n0" [label="in0"];
   "n1" [label="out0"];
-  "n2" [label="out0"];
   "T" [label="1", style=filled, fillcolor="#eeeeee"];
 
-  "n1" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/√2</FONT>>];
-  "n1" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/√2</FONT>>];
-  "n0" -> "n1" [style=dotted];
-  "n2" -> "T" [style=dotted, tailport=sw, label=<<FONT FACE="Cambria" POINT-SIZE="15">-1/√2</FONT>>];
-  "n2" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">1/√2</FONT>>];
-  "n0" -> "n2" [style=solid];
+  "n0" -> "T" [style=dotted];
+  "n1" -> "T" [style=dotted, tailport=sw];
+  "n1" -> "T" [style=solid, tailport=se, label=<<FONT FACE="Cambria" POINT-SIZE="15">-1</FONT>>];
+  "n0" -> "n1" [style=solid, label=<<FONT FACE="Cambria" POINT-SIZE="15">-1</FONT>>];
 
   "entry" [shape=point, width=0.01];
-  "entry" -> "n0";
+  "entry" -> "n0" [xlabel=<<FONT FACE="Cambria" POINT-SIZE="15">1/√2</FONT>>];
 }

@@ -2,8 +2,20 @@ import math
 
 from hyqf.verifier.tdd import build_tensor
 from hyqf.verifier.tdd_dot import format_weight, to_dot
+from hyqf.verifier.tdd_ops import mul, relabel, sum_out
 
 S = 1.0 / math.sqrt(2.0)
+
+
+def test_mul_and_sum_out_give_the_canonical_identity():
+    h = build_tensor((2, 2), {(0, 0): S, (0, 1): S, (1, 0): S, (1, 1): -S})
+    h_shifted = relabel(h, {0: 1, 1: 2})
+    composed = sum_out(mul(h, h_shifted), 1)
+    identity = relabel(
+        build_tensor((2, 2), {(0, 0): 1.0, (1, 1): 1.0}), {0: 0, 1: 2}
+    )
+
+    assert composed.same(identity, 1e-9)
 
 
 def test_h_gate_tdd_reads_back_every_entry():

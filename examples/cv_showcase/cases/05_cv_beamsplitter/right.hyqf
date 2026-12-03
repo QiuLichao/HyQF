@@ -1,0 +1,4 @@
+qfunc right(a: Qumode, b: Qumode) -> (Qumode, Qumode) {
+    let (a, b) = BS(0.3, 0.7, a, b);
+    return (a, b);
+}

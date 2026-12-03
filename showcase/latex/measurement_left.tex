@@ -1,0 +1,11 @@
+% 例 04 · 测量 + 分支 · left：measure q -> c，if (c) X(t)
+% \cwbend{1} 需要较新的 quantikz；若你的版本没有这个命令，
+% 把它删掉，并改用 \gate[style={draw,dashed}]{X} 表示“受 c 控制”。
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{quantikz}
+\begin{document}
+\begin{quantikz}
+\lstick{$q$} & \meter{} \gate[style={draw,dashed}]{X} & \rstick{$q$} \qw \\
+\lstick{$t$} & \qw & \gate{X} & \rstick{$t$} \qw
+\end{quantikz}
+\end{document}

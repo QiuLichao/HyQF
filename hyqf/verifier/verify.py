@@ -27,10 +27,11 @@ from hyqf.frontend import ast
 from hyqf.frontend.parser import parse_source
 from hyqf.semantics.effects import Effect
 from hyqf.semantics.typecheck import TypeChecker
-from hyqf.semantics.types import VOID
+from hyqf.semantics.types import QUMODE, VOID
 from hyqf.symbolic.normalize import NormalizationError, normalize
 from hyqf.symbolic.rules import DEFAULT_RULES
 from hyqf.verifier.circuit import Circuit, UnsupportedCircuit, extract_circuit
+from hyqf.verifier.dynamic import ensembles_equal, extract_dynamic
 from hyqf.verifier.matrix import (
     DEFAULT_MAX_QUBITS,
     DEFAULT_TOLERANCE,
@@ -103,6 +104,38 @@ def check_program(
     if _signature(left_declaration) != _signature(right_declaration):
         return _unknown(trace, "the two functions do not have identical types")
 
+    trace.append(f"    函数: {left} / {right}")
+    trace.append(f"    类型: {_signature_text(left_declaration)}")
+    trace.append(
+        f"    效果: {left}={{{_format_effects(checked.effects[left])}}}, "
+        f"{right}={{{_format_effects(checked.effects[right])}}}"
+    )
+
+    dynamic_effects = frozenset({Effect.MEASUREMENT, Effect.CONTROL})
+    has_modes = any(
+        parameter.annotation == QUMODE
+        for declaration in (left_declaration, right_declaration)
+        for parameter in declaration.params
+    )
+    if has_modes or any(
+        dynamic_effects & checked.effects.get(name, frozenset()) for name in (left, right)
+    ):
+        trace.append("[2] 动态电路: 测量 / 经典控制 → 张量网络 → TDD 逐结果比较")
+        try:
+            left_dynamic = extract_dynamic(left_declaration, checked.semantic_model)
+            right_dynamic = extract_dynamic(right_declaration, checked.semantic_model)
+            equal = ensembles_equal(left_dynamic, right_dynamic, tolerance)
+        except UnsupportedCircuit as error:
+            return _unknown(trace, str(error))
+        trace.append(f"    测量结果位数: {len(left_dynamic.outcomes)}")
+        trace.append(f"    结论: {'等价' if equal else '不等价'}")
+        return VerificationResult(
+            Verdict.EQUIVALENT if equal else Verdict.NOT_EQUIVALENT,
+            None if equal else "the per-outcome operators differ",
+            method="tdd-ensemble",
+            trace=tuple(trace),
+        )
+
     for name in (left, right):
         effects = checked.effects.get(name, frozenset())
         if effects not in SUPPORTED_EFFECTS:
@@ -111,13 +144,6 @@ def check_program(
                 f"'{name}' has effects {{{_format_effects(effects)}}}; "
                 "only pure or unitary functions are in the initial subset",
             )
-
-    trace.append(f"    函数: {left} / {right}")
-    trace.append(f"    类型: {_signature_text(left_declaration)}")
-    trace.append(
-        f"    效果: {left}={{{_format_effects(checked.effects[left])}}}, "
-        f"{right}={{{_format_effects(checked.effects[right])}}}"
-    )
 
     try:
         left_circuit = extract_circuit(left_declaration, checked.semantic_model, DEFAULT_RULES)

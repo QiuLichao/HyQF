@@ -1,0 +1,6 @@
+verdict: not_equivalent
+method: tdd-ensemble
+reason: the per-outcome operators differ
+shape: different
+left nodes: 7
+right nodes: 7

@@ -1,0 +1,4 @@
+qfunc right(m: Qumode) -> Qumode {
+    let m = R(0.7, m);
+    return m;
+}

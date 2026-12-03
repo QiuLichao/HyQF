@@ -1,0 +1,9 @@
+% 例 04 · 测量 + 分支 · right：CX(q,t)，然后 measure q
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{quantikz}
+\begin{document}
+\begin{quantikz}
+\lstick{$q$} & \ctrl{1} & \meter{} & \rstick{$q$} \qw \\
+\lstick{$t$} & \targ{}  & \qw      & \rstick{$t$} \qw
+\end{quantikz}
+\end{document}

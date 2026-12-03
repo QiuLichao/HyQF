@@ -1,0 +1,7 @@
+qfunc left(q: Qubit, t: Qubit, m: Qumode) -> (Qubit, Qubit, Qumode) {
+    let m = D(1.0j, m);
+    let (q, t) = CX(q, t);
+    let (q, c) = measure_z(q);
+    if (bool(c)) { let t = X(t); }
+    return (q, t, m);
+}

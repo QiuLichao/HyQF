@@ -266,18 +266,18 @@ def test_matrix_engine_refutes_conjugation():
     assert result.method == "matrix"
 
 
-def test_measurement_is_outside_the_initial_subset():
+def test_measurement_is_decided_by_the_dynamic_engine():
     result = check_equivalence(MEASUREMENT, "measured", "measured_too")
 
-    assert result.verdict is Verdict.UNKNOWN
-    assert "measurement" in result.reason
+    assert result.verdict is Verdict.EQUIVALENT
+    assert result.method == "tdd-ensemble"
 
 
-def test_control_flow_is_outside_the_initial_subset():
+def test_branch_on_a_bool_parameter_is_outside_the_dynamic_subset():
     result = check_equivalence(BRANCH, "branchy", "branchy_too")
 
     assert result.verdict is Verdict.UNKNOWN
-    assert "control" in result.reason
+    assert "Qubit" in result.reason
 
 
 def test_allocation_is_outside_the_initial_subset():
@@ -287,11 +287,11 @@ def test_allocation_is_outside_the_initial_subset():
     assert "allocation" in result.reason
 
 
-def test_cv_values_are_outside_the_initial_subset():
+def test_cv_values_are_now_handled_by_the_gaussian_engine():
     result = check_equivalence(CV, "displaced", "displaced_too")
 
-    assert result.verdict is Verdict.UNKNOWN
-    assert "DV-only" in result.reason
+    assert result.verdict is Verdict.EQUIVALENT
+    assert result.method == "tdd-ensemble"
 
 
 def test_source_declared_qop_has_no_trusted_semantics():
